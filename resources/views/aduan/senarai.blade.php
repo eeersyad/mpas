@@ -139,6 +139,9 @@
                             <td>{{ $aduan->firstItem() + $loop->index }}</td>
 
                             <td>
+                                @if ($item->cmp_ref_no)
+                                    <div class="mb-1"><span class="rujukan-aduan-senarai">{{ $item->cmp_ref_no }}</span></div>
+                                @endif
                                 {{ $item->cmp_received_date?->format('d/m/Y') }}
                                 <small class="d-block text-secondary">
                                     {{ $item->cmp_received_date?->format('h:i A') }}

@@ -166,7 +166,16 @@
 
         <div>
             <p class="teks-kecil mb-1">PENGURUSAN ADUAN</p>
-            <h1 class="tajuk-halaman mb-2">Butiran Aduan</h1>
+            <h1 class="tajuk-halaman mb-2">
+                Butiran Aduan
+
+                @if ($aduan->cmp_ref_no)
+                    <span class="cip-rujukan-aduan">
+                        <span>{{ $aduan->cmp_ref_no }}</span>
+                        <button type="button" class="butang-salin-rujukan" data-salin-teks="{{ $aduan->cmp_ref_no }}" aria-label="Salin no. rujukan aduan" title="Salin no. rujukan"><i class="bi bi-copy" aria-hidden="true"></i></button>
+                    </span>
+                @endif
+            </h1>
             <p class="teks-penerangan mb-0">
                 Semak maklumat aduan dan rekodkan tindakan yang berkaitan.
             </p>
