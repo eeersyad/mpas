@@ -788,13 +788,63 @@
                 scrollWheelZoom: false,
             }).setView([5.205, 103.14], 11);
 
-            L.tileLayer(
-                'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-                {
+            // Jenis peta: Satelit (lalai) atau Jalan
+            const lapisanPeta = {
+                satelit: L.layerGroup([
+                    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                        maxZoom: 19,
+                        maxNativeZoom: 18,
+                        attribution: 'Imej &copy; Esri',
+                    }),
+                    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
+                        maxZoom: 19,
+                        maxNativeZoom: 18,
+                    }),
+                    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+                        maxZoom: 19,
+                        maxNativeZoom: 18,
+                    }),
+                ]),
+                jalan: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     maxZoom: 19,
                     attribution: '&copy; OpenStreetMap contributors',
-                }
-            ).addTo(peta);
+                }),
+            };
+
+            let jenisPeta = 'satelit';
+            lapisanPeta.satelit.addTo(peta);
+
+            const KawalanJenisPeta = L.Control.extend({
+                options: { position: 'topright' },
+                onAdd() {
+                    const bekas = L.DomUtil.create('div', 'segmen-peta-lokasi');
+                    bekas.setAttribute('role', 'group');
+                    bekas.setAttribute('aria-label', 'Jenis peta');
+                    bekas.innerHTML = '<button type="button" class="aktif" data-jenis="satelit">Satelit</button><button type="button" data-jenis="jalan">Jalan</button>';
+
+                    L.DomEvent.disableClickPropagation(bekas);
+
+                    bekas.addEventListener('click', (event) => {
+                        const butang = event.target.closest('[data-jenis]');
+
+                        if (!butang || butang.dataset.jenis === jenisPeta) {
+                            return;
+                        }
+
+                        peta.removeLayer(lapisanPeta[jenisPeta]);
+                        jenisPeta = butang.dataset.jenis;
+                        lapisanPeta[jenisPeta].addTo(peta);
+
+                        bekas.querySelectorAll('[data-jenis]').forEach((item) => {
+                            item.classList.toggle('aktif', item === butang);
+                        });
+                    });
+
+                    return bekas;
+                },
+            });
+
+            new KawalanJenisPeta().addTo(peta);
 
             const sempadan = [];
 
@@ -831,6 +881,7 @@
                         <strong>${selamatkanTeks(aset.nama)}</strong>
                         <span>${selamatkanTeks(aset.rujukan)}</span>
                         <p>${selamatkanTeks(aset.lokasi)}</p>
+                        <a href="https://www.google.com/maps?q=${encodeURIComponent(aset.latitud + ',' + aset.longitud)}" target="_blank" rel="noopener" class="pautan-gmaps-popup"><i class="bi bi-geo-alt-fill"></i> Buka di Google Maps</a>
                     </div>
                 `);
 
