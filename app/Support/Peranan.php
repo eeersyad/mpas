@@ -9,6 +9,7 @@ final class Peranan
      */
     public const NAMA = [
         'SYSTEM' => 'Super Admin',
+        'PGT' => 'Pengurusan Tertinggi',
         'BPH' => 'Bahagian Pengurusan Harta',
         'BP' => 'Bahagian Perancang',
         'KJ' => 'Jabatan Kejuruteraan',

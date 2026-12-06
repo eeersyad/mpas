@@ -2,6 +2,7 @@
 @php
     $peneranganPeranan = [
         'SYSTEM' => 'Akses penuh, termasuk pengguna dan tetapan',
+        'PGT' => 'Akses ditetapkan di Tetapan > Akses Pengguna',
         'BPH' => 'Aset bangunan, tanah, aduan, kod QR dan laporan',
         'BP' => 'Aset tanah dan laporan',
         'KJ' => 'Aduan dan laporan',

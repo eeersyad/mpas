@@ -12,9 +12,11 @@
             </p>
         </div>
 
-        <a href="{{ route('bangunan.create') }}" class="btn btn-primary px-3 py-2 d-none d-md-inline-block">
-            <i class="bi bi-plus-circle-fill me-2"></i>Daftar Aset Bangunan
-        </a>
+        @can('bangunan.ubah')
+            <a href="{{ route('bangunan.create') }}" class="btn btn-primary px-3 py-2 d-none d-md-inline-block">
+                <i class="bi bi-plus-circle-fill me-2"></i>Daftar Aset Bangunan
+            </a>
+        @endcan
     </div>
 
     <form
@@ -287,7 +289,9 @@
                                     <ul class="dropdown-menu dropdown-menu-end menu-kad">
                                         <li><button type="button" class="dropdown-item" data-buka-butiran-kad><i class="bi bi-eye" aria-hidden="true"></i>Lihat butiran</button></li>
                                         @include('pdf._item-muat-turun-apl', ['jenis' => 'bangunan', 'aset' => $item])
-                                        <li><a class="dropdown-item" href="{{ route('bangunan.edit', $item) }}"><i class="bi bi-pencil-square" aria-hidden="true"></i>Kemaskini</a></li>
+                                        @can('bangunan.ubah')
+                                            <li><a class="dropdown-item" href="{{ route('bangunan.edit', $item) }}"><i class="bi bi-pencil-square" aria-hidden="true"></i>Kemaskini</a></li>
+                                        @endcan
                                     </ul>
                                 </div>
 
@@ -301,13 +305,15 @@
                                             @include('pdf._pilihan-muat-turun', ['jenis' => 'bangunan', 'aset' => $item])
                                         </ul>
                                     </div>
-                                    <a
-                                        href="{{ route('bangunan.edit', $item) }}"
-                                        class="btn btn-sm btn-outline-primary"
-                                        title="Kemaskini aset bangunan"
-                                    >
-                                        <i class="bi bi-pencil-square"></i>
-                                    </a>
+                                    @can('bangunan.ubah')
+                                        <a
+                                            href="{{ route('bangunan.edit', $item) }}"
+                                            class="btn btn-sm btn-outline-primary"
+                                            title="Kemaskini aset bangunan"
+                                        >
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>
@@ -342,9 +348,11 @@
         </div>
     </div>
     {{-- Butang tambah terapung (telefon) --}}
-    <a href="{{ route('bangunan.create') }}" class="fab-tambah d-md-none" aria-label="Daftar Aset Bangunan" title="Daftar Aset Bangunan">
-        <i class="bi bi-plus-lg" aria-hidden="true"></i>
-    </a>
+    @can('bangunan.ubah')
+        <a href="{{ route('bangunan.create') }}" class="fab-tambah d-md-none" aria-label="Daftar Aset Bangunan" title="Daftar Aset Bangunan">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+        </a>
+    @endcan
 
     <div class="ruang-fab d-md-none" aria-hidden="true"></div>
 @endsection

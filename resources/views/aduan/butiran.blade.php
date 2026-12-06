@@ -6,10 +6,10 @@
     @php
         $user = auth()->user();
 
-        $bolehProses = $user->mempunyaiPeranan(['SYSTEM', 'BPH'])
+        $bolehProses = $user->can('aduan.terima')
             && $aduan->cmp_status === 'BARU';
 
-        $bolehSenggara = $user->mempunyaiPeranan(['SYSTEM', 'KJ'])
+        $bolehSenggara = $user->can('aduan.penyelenggaraan')
             && $aduan->cmp_accepted_by !== null
             && $aduan->cmp_status !== 'SELESAI';
 

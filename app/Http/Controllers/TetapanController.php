@@ -10,7 +10,7 @@ use App\Models\Tanah;
 use App\Models\TetapanRujukan;
 use App\Models\TetapanAduan;
 use App\Models\TetapanPenyewa;
-use App\Models\AksesPenyelenggaraan;
+use App\Models\AksesPengguna;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,7 +27,7 @@ class TetapanController extends Controller
             ->whereIn('ruj_jenis', ['TANAH', 'BANGUNAN'])
             ->pluck('ruj_awalan', 'ruj_jenis');
 
-        $bilPenggunaAkses = AksesPenyelenggaraan::query()->where('tap_status', 'ACTIVE')->count();
+        $bilPenggunaAkses = AksesPengguna::query()->distinct()->count('usr_id');
 
         $tempohAduan = TetapanAduan::query()->value('adu_tempoh_papar_selesai') ?? 30;
         $tempohPenyewa = TetapanPenyewa::query()->value('tpy_tempoh_hampir_tamat_perjanjian') ?? 30;
@@ -87,12 +87,12 @@ class TetapanController extends Controller
             ],
             'Akses' => [
                 [
-                    'tajuk' => 'Akses Penyelenggaraan',
-                    'penerangan' => 'Pengguna boleh lihat dan isi',
+                    'tajuk' => 'Akses Pengguna',
+                    'penerangan' => 'Akses modul ikut peranan dan pengguna',
                     'ikon' => 'bi-shield-lock',
                     'tema' => 'jingga',
-                    'url' => route('tetapan.penyelenggaraan'),
-                    'nilai' => $bilPenggunaAkses . ' pengguna',
+                    'url' => route('tetapan.akses'),
+                    'nilai' => $bilPenggunaAkses . ' pengecualian',
                 ],
             ],
             'Akan Datang' => [

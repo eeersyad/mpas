@@ -52,7 +52,7 @@
                 >
                     <option value="">Semua Peranan</option>
 
-                    @foreach (['BPH', 'BP', 'KJ'] as $peranan)
+                    @foreach (\App\Support\Akses::PERANAN as $peranan)
                         <option value="{{ $peranan }}" @selected(request('peranan') === $peranan)>
                             {{ $peranan }}
                         </option>
@@ -99,7 +99,7 @@
     @php
         // Penapis untuk paparan telefon (bottom sheet)
         $penapisMobile = [
-            'peranan' => ['label' => 'Peranan', 'pilihan' => ['BPH' => 'BPH', 'BP' => 'BP', 'KJ' => 'KJ']],
+            'peranan' => ['label' => 'Peranan', 'pilihan' => array_combine(\App\Support\Akses::PERANAN, \App\Support\Akses::PERANAN)],
             'status' => ['label' => 'Status Akaun', 'pilihan' => ['ACTIVE' => 'Aktif', 'INACTIVE' => 'Tidak Aktif']],
         ];
     @endphp

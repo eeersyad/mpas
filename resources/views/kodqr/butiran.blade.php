@@ -75,6 +75,7 @@
         {{-- Telefon: suis status & maklumat dalam senarai berkumpulan --}}
         <div class="col-12 d-md-none">
             <div class="kad-senarai-apl">
+                @can('kodqr.ubah')
                 <form method="POST" action="{{ route('kodqr.status', $bangunan) }}" class="baris-senarai-apl" data-suis-status-qr>
                     @csrf
                     @method('PUT')
@@ -92,6 +93,16 @@
                         </span>
                     </label>
                 </form>
+                @else
+                    <div class="baris-senarai-apl">
+                        <span class="baris-suis-apl">
+                            <span>
+                                <strong>Terima aduan awam</strong>
+                                <small>{{ $kod->qr_status === 'ACTIVE' ? 'Orang awam boleh membuat aduan' : 'Aduan awam ditutup' }}</small>
+                            </span>
+                        </span>
+                    </div>
+                @endcan
 
                 <div class="baris-senarai-apl">
                     <span>Tarikh dijana</span>
@@ -146,6 +157,7 @@
                     </div>
                 </div>
 
+                @can('kodqr.ubah')
                 <div class="sempadan-status mb-4"></div>
 
                 <form
@@ -188,6 +200,7 @@
                         </button>
                     </div>
                 </form>
+                @endcan
             </div>
         </div>
     </div>

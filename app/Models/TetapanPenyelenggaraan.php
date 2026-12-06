@@ -40,38 +40,17 @@ class TetapanPenyelenggaraan extends Model
     }
 
     /**
-     * Akses ikut pengguna (Tetapan > Akses Penyelenggaraan). SYSTEM sentiasa ada akses penuh.
-     * Disimpan sementara bagi setiap permintaan supaya tidak query berulang kali.
+     * Akses pemeriksaan kini sebahagian daripada modul Aset Bangunan (Tetapan > Akses Pengguna):
+     * lihat = boleh lihat Aset Bangunan; isi = kebenaran "Isi pemeriksaan penyelenggaraan".
      */
-    private static array $aksesPengguna = [];
-
-    private static function akses(User $user): ?AksesPenyelenggaraan
-    {
-        if (! array_key_exists($user->usr_id, static::$aksesPengguna)) {
-            static::$aksesPengguna[$user->usr_id] = AksesPenyelenggaraan::query()
-                ->where('usr_id', $user->usr_id)
-                ->where('tap_status', 'ACTIVE')
-                ->first();
-        }
-
-        return static::$aksesPengguna[$user->usr_id];
-    }
-
     public static function bolehLihat(?User $user): bool
     {
-        if (! $user) {
-            return false;
-        }
-
-        return $user->usr_level === 'SYSTEM' || static::akses($user) !== null;
+        return \App\Support\Akses::boleh($user, 'bangunan.lihat');
     }
 
     public static function bolehIsi(?User $user): bool
     {
-        if (! $user) {
-            return false;
-        }
-
-        return $user->usr_level === 'SYSTEM' || (bool) static::akses($user)?->bolehIsi();
+        return \App\Support\Akses::boleh($user, 'bangunan.ubah')
+            && \App\Support\Akses::boleh($user, 'bangunan.pemeriksaan');
     }
 }

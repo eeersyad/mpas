@@ -24,7 +24,10 @@ class PengurusanAduanController extends Controller
 
         $cari = trim((string) $request->input('cari', ''));
         $jenisPengadu = $request->input('jenis_pengadu');
-        $statusAduanAktif = $user->usr_level === 'KJ'
+        // Tanpa kebenaran Terima & Tolak: hanya aduan yang sudah diterima dipaparkan
+        $hanyaDiterima = ! \App\Support\Akses::boleh($user, 'aduan.terima');
+
+        $statusAduanAktif = $hanyaDiterima
             ? ['DITERIMA', 'DALAM_PENYELENGGARAAN']
             : ['BARU', 'DITERIMA', 'DALAM_PENYELENGGARAAN'];
 
@@ -60,7 +63,7 @@ class PengurusanAduanController extends Controller
             ->when($jenisPengadu === 'PENYEWA', fn ($query) => $query->whereNotNull('tnt_id'))
             ->when($jenisPengadu === 'AWAM', fn ($query) => $query->whereNull('tnt_id'))
             ->when(
-                $user->usr_level === 'KJ',
+                $hanyaDiterima,
                 fn ($query) => $query->whereNotNull('cmp_accepted_by')
             )
             ->when(
@@ -93,7 +96,7 @@ class PengurusanAduanController extends Controller
     {
         $user = $request->user();
 
-        if ($user->usr_level === 'KJ' && $aduan->cmp_accepted_by === null) {
+        if (! \App\Support\Akses::boleh($user, 'aduan.terima') && $aduan->cmp_accepted_by === null) {
             abort(403);
         }
 
@@ -168,7 +171,7 @@ class PengurusanAduanController extends Controller
         if ($aduan->cmp_accepted_by === null) {
             return back()->with(
                 'ralat',
-                'Hanya aduan yang telah diterima boleh dikemaskini oleh KJ.'
+                'Hanya aduan yang telah diterima boleh dikemaskini status penyelenggaraannya.'
             );
         }
 

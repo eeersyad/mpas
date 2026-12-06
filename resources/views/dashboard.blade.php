@@ -30,7 +30,7 @@
             // Tukar kepada false selepas selesai screenshot.
             $paparCartaDemo = false;
         @endphp
-        @if (in_array($user->usr_level, ['SYSTEM', 'BPH']))
+        @if (in_array($user->usr_level, ['SYSTEM', 'BPH', 'PGT']))
             <div class="col-6 col-md-6 col-xl-3">
                 <a
                     href="{{ route('bangunan.index') }}"
@@ -52,7 +52,7 @@
             </div>
         @endif
 
-        @if (in_array($user->usr_level, ['SYSTEM', 'BPH', 'BP']))
+        @if (in_array($user->usr_level, ['SYSTEM', 'BPH', 'BP', 'PGT']))
             <div class="col-6 col-md-6 col-xl-3">
                 <a
                     href="{{ route('tanah.index') }}"
@@ -74,7 +74,7 @@
             </div>
         @endif
 
-        @if (in_array($user->usr_level, ['SYSTEM', 'BPH', 'KJ']))
+        @if (in_array($user->usr_level, ['SYSTEM', 'BPH', 'KJ', 'PGT']))
             <div class="col-6 col-md-6 col-xl-3">
                 <a
                     href="{{ route('aduan.index', ['aktif' => 1]) }}"
@@ -160,7 +160,7 @@
         @endif
     </div>
 
-    @if (in_array($user->usr_level, ['SYSTEM', 'BPH']))
+    @if (in_array($user->usr_level, ['SYSTEM', 'BPH', 'PGT']))
         <div class="row g-3 g-md-4 mt-1">
             @if ($paparCartaDemo)
                 {{-- Carta demo sementara untuk screenshot --}}

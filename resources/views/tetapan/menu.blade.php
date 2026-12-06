@@ -59,15 +59,12 @@
             </span>
         </a>
 
-        <a
-            href="{{ route('tetapan.penyelenggaraan') }}"
-            class="tetapan-pautan {{ request()->routeIs('tetapan.penyelenggaraan*') ? 'aktif' : '' }}"
-        >
+        <a href="{{ route('tetapan.akses') }}" class="tetapan-pautan {{ request()->routeIs('tetapan.akses*') ? 'aktif' : '' }}">
             <i class="bi bi-shield-lock"></i>
 
             <span>
-                <strong>Akses Penyelenggaraan</strong>
-                <small>Pengguna boleh lihat dan isi</small>
+                <strong>Akses Pengguna</strong>
+                <small>Akses modul ikut peranan dan pengguna</small>
             </span>
         </a>
 

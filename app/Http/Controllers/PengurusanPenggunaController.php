@@ -177,7 +177,7 @@ class PengurusanPenggunaController extends Controller
     private function perananDibenarkan(): array
     {
         return request()->user()->usr_level === 'SYSTEM'
-            ? ['BPH', 'BP', 'KJ']
+            ? ['PGT', 'BPH', 'BP', 'KJ']
             : ['BP', 'KJ'];
     }
 

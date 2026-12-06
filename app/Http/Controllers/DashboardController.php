@@ -16,7 +16,7 @@ class DashboardController extends Controller
         $user = request()->user();
 
         $ringkasan = match ($user->usr_level) {
-            'SYSTEM', 'BPH' => [
+            'SYSTEM', 'BPH', 'PGT' => [
                 'bangunan' => Bangunan::count(),
                 'tanah' => Tanah::count(),
                 'aduan' => Aduan::whereIn('cmp_status', [
@@ -61,7 +61,7 @@ class DashboardController extends Controller
         $cartaAduanKj = [];
         $aduanTindakan = collect();
 
-        if (in_array($user->usr_level, ['SYSTEM', 'BPH'], true)) {
+        if (in_array($user->usr_level, ['SYSTEM', 'BPH', 'PGT'], true)) {
             $jumlahPremis = Bangunan::query()
                 ->selectRaw('asb_premise_status, COUNT(*) as jumlah')
                 ->groupBy('asb_premise_status')

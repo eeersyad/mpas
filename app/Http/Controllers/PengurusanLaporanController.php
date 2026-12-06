@@ -8,7 +8,7 @@ use App\Models\Bangunan;
 use App\Models\Tanah;
 use App\Models\Penyewa;
 use App\Models\Penyelenggaraan;
-use App\Models\TetapanPenyelenggaraan;
+use App\Support\Akses;
 use App\Models\TetapanPenyewa;
 use App\Support\Jadual;
 use App\Models\StatusAset;
@@ -24,7 +24,7 @@ class PengurusanLaporanController extends Controller
 {
     public function index(): View
     {
-        $laporan = $this->senaraiLaporan(request()->user()->usr_level);
+        $laporan = $this->senaraiLaporan();
 
         return view('laporan.utama', compact('laporan'));
     }
@@ -395,7 +395,7 @@ class PengurusanLaporanController extends Controller
                     ]);
             })
             ->when(
-                $request->user()->usr_level === 'KJ',
+                ! Akses::boleh($request->user(), 'aduan.terima'),
                 fn ($query) => $query->whereNotNull('cmp_accepted_by')
             )
             ->when($cari !== '', function ($query) use ($cari): void {
@@ -641,17 +641,8 @@ class PengurusanLaporanController extends Controller
     {
         $konfigurasi = $this->konfigurasi($jenis);
 
-        // Rekod pemeriksaan: ikut kebenaran lihat pemeriksaan (Tetapan Penyelenggaraan)
-        if ($jenis === 'pemeriksaan') {
-            abort_unless(TetapanPenyelenggaraan::bolehLihat($request->user()), 403);
-
-            return $konfigurasi;
-        }
-
-        abort_unless(
-            in_array($request->user()->usr_level, $konfigurasi['peranan'], true),
-            403
-        );
+        // Setiap laporan ditetapkan di Tetapan > Akses Pengguna
+        abort_unless(Akses::boleh($request->user(), "laporan.{$jenis}"), 403);
 
         return $konfigurasi;
     }
@@ -699,11 +690,12 @@ class PengurusanLaporanController extends Controller
         };
     }
 
-    private function senaraiLaporan(string $peranan): array
+    private function senaraiLaporan(): array
     {
+        $user = request()->user();
         $laporan = [];
 
-        if (in_array($peranan, ['SYSTEM', 'BPH'], true)) {
+        if (Akses::boleh($user, 'laporan.bangunan') || Akses::boleh($user, 'laporan.perjanjian_penyewa')) {
             $laporan[] = [
                 'kod' => 'bangunan',
                 'tajuk' => 'Laporan Aset Bangunan',
@@ -725,7 +717,7 @@ class PengurusanLaporanController extends Controller
             ];
         }
 
-        if (in_array($peranan, ['SYSTEM', 'BPH', 'BP'], true)) {
+        if (Akses::boleh($user, 'laporan.tanah')) {
             $laporan[] = [
                 'kod' => 'tanah',
                 'tajuk' => 'Laporan Aset Tanah',
@@ -737,7 +729,7 @@ class PengurusanLaporanController extends Controller
             ];
         }
 
-        if (in_array($peranan, ['SYSTEM', 'BPH', 'KJ'], true)) {
+        if (Akses::boleh($user, 'laporan.aduan') || Akses::boleh($user, 'laporan.penyelenggaraan')) {
             $laporan[] = [
                 'kod' => 'aduan',
                 'tajuk' => 'Laporan Aduan',
@@ -762,7 +754,7 @@ class PengurusanLaporanController extends Controller
             ];
         }
 
-        if (TetapanPenyelenggaraan::bolehLihat(request()->user())) {
+        if (Akses::boleh($user, 'laporan.pemeriksaan')) {
             $laporan[] = [
                 'kod' => 'pemeriksaan',
                 'tajuk' => 'Laporan Rekod Pemeriksaan Premis',
@@ -774,7 +766,11 @@ class PengurusanLaporanController extends Controller
             ];
         }
 
-        return $laporan;
+        // Hanya laporan yang dibenarkan untuk pengguna ini
+        return array_values(array_filter(
+            $laporan,
+            fn (array $item) => Akses::boleh($user, "laporan.{$item['kod']}")
+        ));
     }
 
     private function namaFail(string $jenis, string $sambungan): string

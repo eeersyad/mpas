@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Models\StatusAset;
 use App\Models\TetapanPenyelenggaraan;
+use App\Support\Akses;
 use App\Support\MenuSidebar;
+use Illuminate\Support\Facades\Gate;
 use App\Support\Peranan;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\View;
@@ -52,7 +54,19 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Proses queue berjalan lama: kosongkan cache status sebelum setiap job supaya tetapan terkini digunakan
-        Queue::before(fn () => StatusAset::lupakanCache());
+        Queue::before(function (): void {
+            StatusAset::lupakanCache();
+            Akses::lupakanCache();
+        });
+
+        // Kebenaran Akses Pengguna boleh disemak dengan @can('bangunan.ubah') dalam view
+        Gate::before(function ($user, string $kebenaran) {
+            if (Akses::wujud($kebenaran) || str_ends_with($kebenaran, '.*')) {
+                return Akses::boleh($user, $kebenaran);
+            }
+
+            return null;
+        });
 
         // Data layout utama: pengguna semasa dan menu sidebar
         View::composer('layouts.utama', function ($view): void {

@@ -12,9 +12,11 @@
             </p>
         </div>
 
-        <a href="{{ route('tanah.create') }}" class="btn btn-primary px-3 py-2 d-none d-md-inline-block">
-            <i class="bi bi-plus-circle-fill me-2"></i>Daftar Aset Tanah
-        </a>
+        @can('tanah.ubah')
+            <a href="{{ route('tanah.create') }}" class="btn btn-primary px-3 py-2 d-none d-md-inline-block">
+                <i class="bi bi-plus-circle-fill me-2"></i>Daftar Aset Tanah
+            </a>
+        @endcan
     </div>
 
     <form
@@ -189,7 +191,9 @@
                                     <ul class="dropdown-menu dropdown-menu-end menu-kad">
                                         <li><button type="button" class="dropdown-item" data-buka-butiran-kad><i class="bi bi-eye" aria-hidden="true"></i>Lihat butiran</button></li>
                                         @include('pdf._item-muat-turun-apl', ['jenis' => 'tanah', 'aset' => $item])
-                                        <li><a class="dropdown-item" href="{{ route('tanah.edit', $item) }}"><i class="bi bi-pencil-square" aria-hidden="true"></i>Kemaskini</a></li>
+                                        @can('tanah.ubah')
+                                            <li><a class="dropdown-item" href="{{ route('tanah.edit', $item) }}"><i class="bi bi-pencil-square" aria-hidden="true"></i>Kemaskini</a></li>
+                                        @endcan
                                     </ul>
                                 </div>
 
@@ -204,13 +208,15 @@
                                         </ul>
                                     </div>
 
-                                    <a
-                                        href="{{ route('tanah.edit', $item) }}"
-                                        class="btn btn-sm btn-outline-primary"
-                                        title="Kemaskini aset tanah"
-                                    >
-                                        <i class="bi bi-pencil-square"></i>
-                                    </a>
+                                    @can('tanah.ubah')
+                                        <a
+                                            href="{{ route('tanah.edit', $item) }}"
+                                            class="btn btn-sm btn-outline-primary"
+                                            title="Kemaskini aset tanah"
+                                        >
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>
@@ -245,9 +251,11 @@
         </div>
     </div>
     {{-- Butang tambah terapung (telefon) --}}
-    <a href="{{ route('tanah.create') }}" class="fab-tambah d-md-none" aria-label="Daftar Aset Tanah" title="Daftar Aset Tanah">
-        <i class="bi bi-plus-lg" aria-hidden="true"></i>
-    </a>
+    @can('tanah.ubah')
+        <a href="{{ route('tanah.create') }}" class="fab-tambah d-md-none" aria-label="Daftar Aset Tanah" title="Daftar Aset Tanah">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+        </a>
+    @endcan
 
     <div class="ruang-fab d-md-none" aria-hidden="true"></div>
 @endsection

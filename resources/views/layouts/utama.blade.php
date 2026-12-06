@@ -80,7 +80,7 @@
 
             <nav class="nav flex-column menu-sisi">
                 @foreach ($menu as $item)
-                    @if (in_array($user->usr_level, $item['roles']))
+                    @if ($item['boleh'])
                         <a href="{{ $item['url'] }}" class="menu-pautan {{ $item['active'] ? 'aktif' : '' }}" aria-label="{{ $item['label'] }}" data-tooltip-sidebar="{{ $item['label'] }}" @if ($item['active']) aria-current="page" @endif>
                             <i class="bi {{ $item['icon'] }}" aria-hidden="true"></i>
                             <span>{{ $item['label'] }}</span>
@@ -284,7 +284,7 @@
         <div class="offcanvas-body">
             <nav class="nav flex-column menu-sisi">
                 @foreach ($menu as $item)
-                    @if (in_array($user->usr_level, $item['roles']))
+                    @if ($item['boleh'])
                         <a
                             href="{{ $item['url'] }}"
                             class="menu-pautan {{ $item['active'] ? 'aktif' : '' }}"

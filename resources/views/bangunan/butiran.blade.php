@@ -14,7 +14,9 @@
 
             <ul class="dropdown-menu dropdown-menu-end menu-kad">
                 @include('pdf._item-muat-turun-apl', ['jenis' => 'bangunan', 'aset' => $bangunan])
-                <li><a class="dropdown-item" href="{{ route('bangunan.edit', $bangunan) }}"><i class="bi bi-pencil-square" aria-hidden="true"></i>Kemaskini</a></li>
+                @can('bangunan.ubah')
+                    <li><a class="dropdown-item" href="{{ route('bangunan.edit', $bangunan) }}"><i class="bi bi-pencil-square" aria-hidden="true"></i>Kemaskini</a></li>
+                @endcan
             </ul>
         </div>
     </div>
@@ -702,9 +704,11 @@
         </ul>
     </div>
 
-    <a href="{{ route('bangunan.edit', $bangunan) }}" class="btn btn-primary butang-kemaskini-apl">
-        <i class="bi bi-pencil-square me-1"></i>Kemaskini
-    </a>
+    @can('bangunan.ubah')
+        <a href="{{ route('bangunan.edit', $bangunan) }}" class="btn btn-primary butang-kemaskini-apl">
+            <i class="bi bi-pencil-square me-1"></i>Kemaskini
+        </a>
+    @endcan
 </div>
 
 <script>

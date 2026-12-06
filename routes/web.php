@@ -8,7 +8,7 @@ use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\TetapanController;
 use App\Http\Controllers\TetapanKomponenController;
 use App\Http\Controllers\TetapanPegawaiController;
-use App\Http\Controllers\TetapanAksesPenyelenggaraanController;
+use App\Http\Controllers\TetapanAksesController;
 use App\Http\Controllers\TetapanStatusAsetController;
 use App\Http\Controllers\PengurusanTanahController;
 use App\Http\Controllers\PengurusanBangunanController;
@@ -106,47 +106,47 @@ Route::middleware('peranan:SYSTEM')->group(function () {
         ->name('pengguna.destroy');
 });
 
-// KUMPULAN SYSTEM, BPH
-Route::middleware('peranan:SYSTEM,BPH')->group(function () {
+// KOD QR (Tetapan > Akses Pengguna)
+Route::middleware('akses:kodqr.lihat')->group(function () {
     Route::get('/kod-qr', [PengurusanKodQrController::class, 'index'])
         ->name('kodqr.index');
 
     Route::get('/kod-qr/{bangunan}', [PengurusanKodQrController::class, 'show'])
         ->name('kodqr.show');
-
-    Route::put('/kod-qr/{bangunan}/status', [PengurusanKodQrController::class, 'kemaskiniStatus'])
-        ->name('kodqr.status');
 });
+
+Route::put('/kod-qr/{bangunan}/status', [PengurusanKodQrController::class, 'kemaskiniStatus'])
+    ->middleware('akses:kodqr.ubah')
+    ->name('kodqr.status');
 
 //KUMPULAN AUTH
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->middleware('peranan:SYSTEM,BPH,BP,KJ')
         ->name('dashboard');
 
     Route::get('/laporan-sistem', [PengurusanLaporanController::class, 'index'])
-        ->middleware('peranan:SYSTEM,BPH,BP,KJ')
+        ->middleware('akses:laporan.*')
         ->name('laporan.index');
 
     Route::get(
         '/laporan-sistem/{jenis}/excel',
         [PengurusanLaporanController::class, 'excel']
     )
-        ->middleware('peranan:SYSTEM,BPH,BP,KJ')
+        ->middleware('akses:laporan.*')
         ->name('laporan.excel');
 
     Route::get(
         '/laporan-sistem/{jenis}/pdf',
         [PengurusanLaporanController::class, 'pdf']
     )
-        ->middleware('peranan:SYSTEM,BPH,BP,KJ')
+        ->middleware('akses:laporan.*')
         ->name('laporan.pdf');
 
     Route::get(
         '/laporan-sistem/{jenis}',
         [PengurusanLaporanController::class, 'papar']
     )
-        ->middleware('peranan:SYSTEM,BPH,BP,KJ')
+        ->middleware('akses:laporan.*')
         ->name('laporan.papar');
 
     Route::get('/profil', [ProfilController::class, 'edit'])
@@ -189,17 +189,21 @@ Route::middleware('auth')->group(function () {
         Route::patch('/tetapan/komponen/{komponen}/status', [TetapanKomponenController::class, 'togolStatus'])
             ->name('tetapan.komponen.status');
 
-        Route::get('/tetapan/penyelenggaraan', [TetapanAksesPenyelenggaraanController::class, 'index'])
+        Route::get('/tetapan/akses', [TetapanAksesController::class, 'index'])
+            ->name('tetapan.akses');
+
+        Route::put('/tetapan/akses/peranan', [TetapanAksesController::class, 'kemaskiniPeranan'])
+            ->name('tetapan.akses.peranan');
+
+        Route::get('/tetapan/akses/pengguna/{pengguna}', [TetapanAksesController::class, 'pengguna'])
+            ->name('tetapan.akses.pengguna.edit');
+
+        Route::put('/tetapan/akses/pengguna/{pengguna}', [TetapanAksesController::class, 'kemaskiniPengguna'])
+            ->name('tetapan.akses.pengguna');
+
+        // Alamat lama Akses Penyelenggaraan
+        Route::redirect('/tetapan/penyelenggaraan', '/tetapan/akses')
             ->name('tetapan.penyelenggaraan');
-
-        Route::post('/tetapan/penyelenggaraan', [TetapanAksesPenyelenggaraanController::class, 'simpan'])
-            ->name('tetapan.penyelenggaraan.simpan');
-
-        Route::put('/tetapan/penyelenggaraan/{akses}', [TetapanAksesPenyelenggaraanController::class, 'kemaskini'])
-            ->name('tetapan.penyelenggaraan.kemaskini');
-
-        Route::patch('/tetapan/penyelenggaraan/{akses}/status', [TetapanAksesPenyelenggaraanController::class, 'togolStatus'])
-            ->name('tetapan.penyelenggaraan.status');
 
         Route::get('/tetapan/status-aset', [TetapanStatusAsetController::class, 'index'])
             ->name('tetapan.status-aset');
@@ -230,7 +234,8 @@ Route::middleware('auth')->group(function () {
     
     Route::post('/sesi/kekal', [LoginController::class, 'kekalSesi'])->name('sesi.kekal');
 
-    Route::middleware('peranan:SYSTEM,BPH,BP')->group(function () {
+    // ASET TANAH (Tetapan > Akses Pengguna)
+    Route::middleware('akses:tanah.lihat')->group(function () {
         Route::get('/aset-tanah', [PengurusanTanahController::class, 'index'])
             ->name('tanah.index');
 
@@ -240,14 +245,19 @@ Route::middleware('auth')->group(function () {
         Route::get('/aset-tanah/{tanah}/zip', [PengurusanTanahController::class, 'muatTurunZip'])
             ->name('tanah.zip');
 
+        Route::get('/aset-tanah/{tanah}/butiran', [PengurusanTanahController::class, 'butiran'])
+            ->name('tanah.butiran');
+
+        Route::get('/aset-tanah/{tanah}/dokumen/{dokumen}', [PengurusanTanahController::class, 'lihatDokumen'])
+            ->name('tanah.dokumen.lihat');
+    });
+
+    Route::middleware('akses:tanah.ubah')->group(function () {
         Route::get('/aset-tanah/daftar', [PengurusanTanahController::class, 'create'])
             ->name('tanah.create');
 
         Route::post('/aset-tanah', [PengurusanTanahController::class, 'store'])
             ->name('tanah.store');
-
-        Route::get('/aset-tanah/{tanah}/butiran', [PengurusanTanahController::class, 'butiran'])
-            ->name('tanah.butiran');
 
         Route::get('/aset-tanah/{tanah}/kemaskini', [PengurusanTanahController::class, 'edit'])
             ->name('tanah.edit');
@@ -257,14 +267,20 @@ Route::middleware('auth')->group(function () {
 
         Route::delete('/aset-tanah/{tanah}/dokumen/{dokumen}', [PengurusanTanahController::class, 'hapusDokumen'])
             ->name('tanah.dokumen.hapus');
-            
-        Route::get('/aset-tanah/{tanah}/dokumen/{dokumen}', [PengurusanTanahController::class, 'lihatDokumen'])
-            ->name('tanah.dokumen.lihat');
     });
 
-    Route::middleware('peranan:SYSTEM,BPH')->group(function () {
+    // ASET BANGUNAN (Tetapan > Akses Pengguna)
+    // Nota: '/aset-bangunan/daftar' mesti didaftarkan sebelum '/aset-bangunan/{bangunan}/...'
+    Route::get('/aset-bangunan/daftar', [PengurusanBangunanController::class, 'create'])
+        ->middleware('akses:bangunan.ubah')
+        ->name('bangunan.create');
+
+    Route::middleware('akses:bangunan.lihat')->group(function () {
         Route::get('/aset-bangunan', [PengurusanBangunanController::class, 'index'])
             ->name('bangunan.index');
+
+        Route::get('/aset-bangunan/{bangunan}/butiran', [PengurusanBangunanController::class, 'butiran'])
+            ->name('bangunan.butiran');
 
         Route::get('/aset-bangunan/{bangunan}/pdf', [PengurusanBangunanController::class, 'muatTurunPdf'])
             ->name('bangunan.pdf');
@@ -275,9 +291,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/aset-bangunan/{bangunan}/pdf-pemeriksaan', [PengurusanBangunanController::class, 'muatTurunPdfPemeriksaan'])
             ->name('bangunan.pdf-pemeriksaan');
 
-        Route::get('/aset-bangunan/daftar', [PengurusanBangunanController::class, 'create'])
-            ->name('bangunan.create');
+        Route::get(
+            '/aset-bangunan/{bangunan}/dokumen/{dokumen}',
+            [PengurusanBangunanController::class, 'lihatDokumen']
+        )->name('bangunan.dokumen.lihat');
+    });
 
+    Route::middleware('akses:bangunan.ubah')->group(function () {
         Route::post('/aset-bangunan', [PengurusanBangunanController::class, 'store'])
             ->name('bangunan.store');
 
@@ -291,17 +311,7 @@ Route::middleware('auth')->group(function () {
             '/aset-bangunan/{bangunan}/dokumen/{dokumen}',
             [PengurusanBangunanController::class, 'hapusDokumen']
         )->name('bangunan.dokumen.hapus');
-        
-        Route::get(
-            '/aset-bangunan/{bangunan}/dokumen/{dokumen}',
-            [PengurusanBangunanController::class, 'lihatDokumen']
-        )->name('bangunan.dokumen.lihat');
     });
-
-    // Butiran bangunan: akses disemak dalam controller
-    // (SYSTEM/BPH, atau peranan yang boleh lihat rekod penyelenggaraan)
-    Route::get('/aset-bangunan/{bangunan}/butiran', [PengurusanBangunanController::class, 'butiran'])
-        ->name('bangunan.butiran');
 
     // Gambar pemeriksaan penyelenggaraan: akses disemak dalam controller
     Route::post('/pemeriksaan/gambar-sementara', [GambarPemeriksaanController::class, 'simpanSementara'])
@@ -329,7 +339,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/notifikasi/{notifikasi}/baca', [NotifikasiController::class, 'baca'])
         ->name('notifikasi.baca');
 
-    Route::middleware('peranan:SYSTEM,BPH,KJ')->group(function () {
+    // ADUAN (Tetapan > Akses Pengguna)
+    Route::middleware('akses:aduan.lihat')->group(function () {
         Route::get('/aduan', [PengurusanAduanController::class, 'index'])
             ->name('aduan.index');
 
@@ -337,7 +348,7 @@ Route::middleware('auth')->group(function () {
             ->name('aduan.show');
     });
 
-    Route::middleware('peranan:SYSTEM,BPH')->group(function () {
+    Route::middleware('akses:aduan.terima')->group(function () {
         Route::put('/aduan/{aduan}/terima', [PengurusanAduanController::class, 'terima'])
             ->name('aduan.terima');
 
@@ -349,7 +360,7 @@ Route::middleware('auth')->group(function () {
         '/aduan/{aduan}/penyelenggaraan',
         [PengurusanAduanController::class, 'kemaskiniPenyelenggaraan']
     )
-        ->middleware('peranan:SYSTEM,KJ')
+        ->middleware('akses:aduan.penyelenggaraan')
         ->name('aduan.penyelenggaraan');
 
     

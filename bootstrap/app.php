@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'peranan' => \App\Http\Middleware\PerananMiddleware::class,
+            'akses' => \App\Http\Middleware\AksesMiddleware::class,
             'bahasa' => \App\Http\Middleware\TetapkanBahasa::class,
         ]);
 

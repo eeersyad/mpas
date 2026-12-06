@@ -183,13 +183,8 @@ class PengurusanBangunanController extends Controller
     {
         $user = $request->user();
 
-        $pengurusAset = $user->mempunyaiPeranan(['SYSTEM', 'BPH']);
+        // Akses Aset Bangunan disemak oleh middleware laluan (akses:bangunan.lihat)
         $bolehLihatPemeriksaan = TetapanPenyelenggaraan::bolehLihat($user);
-
-        // Pilihan B: peranan lain hanya boleh buka jika ada akses lihat penyelenggaraan
-        if (! $pengurusAset && ! $bolehLihatPemeriksaan) {
-            return response()->view('ralat.terhad', [], 403);
-        }
 
         $bangunan->load([
             'penyewa',
