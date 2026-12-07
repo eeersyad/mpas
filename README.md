@@ -1,59 +1,152 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MPAS — Sistem Pengurusan Aset Tak Alih
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Majlis Daerah Marang, Terengganu**
 
-## About Laravel
+MPAS ialah sistem aplikasi web dalaman Majlis Daerah Marang (MDM). Sistem ini mengurus rekod aset tak alih Majlis, iaitu bangunan dan tanah, secara berpusat. Ia menyokong kerja pendaftaran aset, pemeriksaan berkala, pemantauan status serta pelaporan kepada pengurusan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Kandungan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. [Objektif Sistem](#objektif-sistem)
+2. [Fungsi Utama](#fungsi-utama)
+3. [Peranan Pengguna](#peranan-pengguna)
+4. [Teknologi](#teknologi)
+5. [Keperluan Sistem](#keperluan-sistem)
+6. [Pemasangan (Persekitaran Pembangunan)](#pemasangan-persekitaran-pembangunan)
+7. [Pelaksanaan ke Pelayan Produksi](#pelaksanaan-ke-pelayan-produksi)
+8. [Proses Latar Belakang](#proses-latar-belakang)
+9. [Keselamatan](#keselamatan)
+10. [Pengurusan Repositori](#pengurusan-repositori)
+11. [Hak Milik](#hak-milik)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Objektif Sistem
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Mewujudkan satu pangkalan data berpusat bagi semua aset tak alih Majlis.
+- Memudahkan pemeriksaan dan penyelenggaraan aset secara teratur dan boleh dijejak.
+- Menyediakan maklumat yang tepat dan terkini untuk membantu pengurusan membuat keputusan.
+- Mengurangkan kebergantungan kepada rekod manual dan hamparan (*spreadsheet*).
 
-## Laravel Sponsors
+## Fungsi Utama
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Modul | Penerangan |
+| :--- | :--- |
+| **Daftar Aset** | Pendaftaran dan kemas kini maklumat aset bangunan dan tanah. |
+| **Pemeriksaan Aset** | Rekod pemeriksaan bangunan berserta butiran keadaan setiap komponen. |
+| **Iklan Aset** | Pengurusan iklan aset untuk disewakan. Iklan yang tamat tempoh ditutup secara automatik setiap hari. |
+| **Papan Pemuka & Statistik** | Ringkasan bilangan, status dan keadaan aset. |
+| **Tetapan** | Penyelenggaraan data rujukan, komponen bangunan dan kawalan akses pengguna. |
+| **Notifikasi Masa Nyata** | Kemas kini dan makluman secara langsung melalui Laravel Reverb. |
 
-### Premium Partners
+## Peranan Pengguna
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Capaian setiap peranan ditetapkan melalui menu **Tetapan › Akses Pengguna**. Peranan yang tersedia termasuk:
 
-## Contributing
+- **Pentadbir Sistem** — mengurus pengguna, tetapan dan data rujukan.
+- **Pengguna Jabatan** — mendaftar, mengemas kini dan memeriksa aset.
+- **PGT (Pengurusan Tertinggi)** — melihat papan pemuka, statistik dan laporan.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Teknologi
 
-## Code of Conduct
+| Komponen | Versi / Butiran |
+| :--- | :--- |
+| Rangka kerja | Laravel 12 |
+| Bahasa | PHP 8.2 ke atas (produksi: PHP 8.3-FPM) |
+| Pangkalan data | MySQL 8.4 LTS |
+| Aset hadapan | Vite, Node.js 24 |
+| Pelayan web | Nginx |
+| Masa nyata | Laravel Reverb |
+| Baris gilir | Laravel Queue (pemacu `database`) |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Keperluan Sistem
 
-## Security Vulnerabilities
+- PHP 8.2 atau lebih tinggi dengan sambungan berikut: `bcmath`, `curl`, `gd`, `intl`, `mbstring`, `pdo_mysql`, `xml` dan `zip`
+- Composer 2.x
+- Node.js 20 atau lebih tinggi beserta npm
+- MySQL 8.x
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Pemasangan (Persekitaran Pembangunan)
 
-## License
+```bash
+# 1. Klon repositori
+git clone https://github.com/mdm-mrg/mpas.git
+cd mpas
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 2. Pasang kebergantungan
+composer install
+npm install
+
+# 3. Sediakan fail persekitaran
+cp .env.example .env
+php artisan key:generate
+```
+
+Kemudian, kemas kini tetapan pangkalan data dalam fail `.env`:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=mpas
+DB_USERNAME=
+DB_PASSWORD=
+```
+
+Akhir sekali, jalankan migrasi dan mulakan aplikasi:
+
+```bash
+php artisan migrate
+php artisan storage:link
+npm run dev
+php artisan serve
+```
+
+## Pelaksanaan ke Pelayan Produksi
+
+Langkah kemas kini biasa di pelayan:
+
+```bash
+cd /var/www/mpas
+php artisan down
+git pull
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build
+php artisan migrate --force
+php artisan config:cache && php artisan route:cache && php artisan view:cache
+php artisan up
+sudo systemctl restart mpas-queue mpas-reverb
+```
+
+> **Penting:** Ambil salinan sandaran pangkalan data sebelum menjalankan `migrate` di pelayan produksi.
+
+## Proses Latar Belakang
+
+| Proses | Kaedah | Fungsi |
+| :--- | :--- | :--- |
+| Baris gilir | Perkhidmatan systemd `mpas-queue` | Memproses tugasan tak segerak seperti e-mel dan notifikasi. |
+| Reverb | Perkhidmatan systemd `mpas-reverb` | Pelayan WebSocket untuk kemas kini masa nyata. |
+| Penjadual | Cron setiap minit (`schedule:run`) | Menjalankan tugasan berjadual, contohnya `aset:tamat-iklan` setiap hari jam 00:05. |
+
+## Keselamatan
+
+- Fail `.env`, salinan pangkalan data (`*.sql`) dan kandungan `storage/` **tidak boleh** dimuat naik ke repositori.
+- Kata laluan dan kunci aplikasi disimpan dalam pengurus kata laluan, bukan dalam dokumentasi atau kod sumber.
+- Pangkalan data hanya boleh dicapai secara setempat (*localhost*) di pelayan.
+- Mod nyahpepijat (`APP_DEBUG`) mesti ditetapkan kepada `false` di pelayan produksi.
+- Sebarang isu keselamatan hendaklah dilaporkan terus kepada Unit Teknologi Maklumat MDM, dan **bukan** melalui *Issues* awam.
+
+## Pengurusan Repositori
+
+| Repositori | Kegunaan |
+| :--- | :--- |
+| `mdm-mrg/mpas` | Repositori rasmi Majlis. Pelayan produksi menarik (*pull*) kod daripada repositori ini. |
+
+Semua perubahan diuji dalam persekitaran pembangunan sebelum ditolak ke repositori rasmi.
+
+## Hak Milik
+
+© Majlis Daerah Marang. Hak cipta terpelihara.
+
+Sistem ini dibangunkan secara dalaman untuk kegunaan rasmi Majlis Daerah Marang. Sebarang penggunaan, penyalinan atau pengedaran tanpa kebenaran bertulis Majlis adalah tidak dibenarkan.
