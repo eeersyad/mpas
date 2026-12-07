@@ -15,6 +15,14 @@
 @section('kandungan')
     @include('portal._kepala', ['tajukBar' => ''])
 
+    <section class="portal-hero-sewa d-none d-md-block">
+        <div class="portal-hero-sewa-dalam">
+            <p class="portal-hero-sewa-label"><i class="bi bi-buildings"></i> Portal Aset Awam &middot; Majlis Daerah Marang</p>
+            <h1>Aset Untuk Disewa</h1>
+            <p class="portal-hero-sewa-teks">Premis dan bangunan milik Majlis Daerah Marang yang tersedia untuk disewa. Cari mengikut nama, kategori atau mukim.</p>
+        </div>
+    </section>
+
     <div class="portal-carian-baris" data-portal-melekat>
         <form method="GET" action="{{ route('portal.sewa') }}" class="portal-carian" role="search">
             @if ($kategori !== '')<input type="hidden" name="kategori" value="{{ $kategori }}">@endif
@@ -27,22 +35,28 @@
             @endif
         </form>
         <button type="button" class="portal-butang-penapis d-md-none" data-bs-toggle="offcanvas" data-bs-target="#lembaranPenapis" aria-label="Penapis"><i class="bi bi-sliders"></i>@if ($mukim !== '' || $kategori !== '')<span class="portal-titik-aktif"></span>@endif</button>
-        <form method="GET" action="{{ route('portal.sewa') }}" class="d-none d-md-flex gap-2">
+        <form method="GET" action="{{ route('portal.sewa') }}" class="portal-penapis-desktop d-none d-md-flex">
             @foreach (['cari' => $cari, 'paparan' => $paparan === 'peta' ? 'peta' : null] as $k => $v)
                 @if ($v)<input type="hidden" name="{{ $k }}" value="{{ $v }}">@endif
             @endforeach
-            <select name="kategori" class="form-select portal-pilih-mukim" onchange="this.form.requestSubmit()">
-                <option value="">Semua kategori</option>
-                @foreach ($senaraiKategori as $nilai => $label)
-                    <option value="{{ $nilai }}" @selected($kategori === (string) $nilai)>{{ $label }}</option>
-                @endforeach
-            </select>
-            <select name="mukim" class="form-select portal-pilih-mukim" onchange="this.form.requestSubmit()">
-                <option value="">Semua mukim</option>
-                @foreach ($senaraiMukim as $nilai => $label)
-                    <option value="{{ $nilai }}" @selected($mukim === (string) $nilai)>{{ $label }}</option>
-                @endforeach
-            </select>
+            <label class="portal-pilih-wrap" title="Kategori">
+                <i class="bi bi-tags"></i>
+                <select name="kategori" class="form-select portal-pilih-mukim" onchange="this.form.requestSubmit()" aria-label="Kategori">
+                    <option value="">Semua kategori</option>
+                    @foreach ($senaraiKategori as $nilai => $label)
+                        <option value="{{ $nilai }}" @selected($kategori === (string) $nilai)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </label>
+            <label class="portal-pilih-wrap" title="Mukim">
+                <i class="bi bi-geo-alt"></i>
+                <select name="mukim" class="form-select portal-pilih-mukim" onchange="this.form.requestSubmit()" aria-label="Mukim">
+                    <option value="">Semua mukim</option>
+                    @foreach ($senaraiMukim as $nilai => $label)
+                        <option value="{{ $nilai }}" @selected($mukim === (string) $nilai)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </label>
         </form>
     </div>
 
@@ -106,6 +120,8 @@
     </div>
 
     @include('portal._hubungi')
+
+    @include('portal._kaki')
 
     <button type="button" class="portal-fab" data-bs-toggle="offcanvas" data-bs-target="#lembaranHubungi" aria-label="Hubungi"><i class="bi bi-telephone-fill"></i></button>
 

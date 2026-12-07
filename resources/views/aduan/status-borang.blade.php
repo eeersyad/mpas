@@ -2,7 +2,7 @@
 
 @section('tajuk', __('Semak Status Aduan'))
 @section('dwibahasa', true)
-@section('kelas_body', 'halaman-aduan-apl')
+@section('kelas_body', 'halaman-aduan-apl halaman-portal-desktop')
 
 @section('kandungan')
     <div class="bar-aduan-apl d-md-none">
@@ -11,9 +11,19 @@
         <img src="{{ asset('images/logo-mpas-2.png') }}" alt="MPAS">
     </div>
 
-    <div class="row justify-content-center">
-        <div class="col-12 col-md-9 col-lg-7 col-xl-6">
-            <header class="awam-hero mb-4">
+    @include('portal._kepala', ['tajukBar' => ''])
+
+    <section class="portal-hero-sewa d-none d-md-block">
+        <div class="portal-hero-sewa-dalam">
+            <p class="portal-hero-sewa-label"><i class="bi bi-clipboard-check"></i> {{ __('Portal Aset Awam') }} &middot; Majlis Daerah Marang</p>
+            <h1>{{ __('Semak Status Aduan') }}</h1>
+            <p class="portal-hero-sewa-teks">{{ __('Ikuti perkembangan aduan aset bangunan yang telah anda buat menggunakan no. rujukan dan alamat emel.') }}</p>
+        </div>
+    </section>
+
+    <div class="row justify-content-center status-aduan-susun">
+        <div class="col-12 col-md-10 col-lg-12">
+            <header class="awam-hero mb-4 d-md-none">
                 <div class="awam-logo mb-3">
                     <img src="{{ asset('images/logo-mpas-2.png') }}" alt="Logo MPAS">
                 </div>
@@ -27,6 +37,8 @@
                 </div>
             </header>
 
+            <div class="row g-0 g-lg-4">
+            <div class="col-12 col-lg-7">
             <section class="kad-awam borang-awam">
                 <div class="kepala-borang-awam mb-4">
                     <span class="ikon-borang-awam">
@@ -79,15 +91,32 @@
                 </form>
             </section>
 
-            <section class="kad-awam mt-4 nota-status-awam">
+            </div>
+
+            <div class="col-12 col-lg-5">
+            <section class="kad-awam mt-4 mt-lg-0 nota-status-awam">
                 <i class="bi bi-info-circle-fill"></i>
                 <div>
                     <strong>{{ __('Di mana no. rujukan aduan?') }}</strong>
                     <p class="mb-0">{{ __('No. rujukan dihantar ke emel anda sejurus selepas aduan dibuat. Emel yang sama juga mengandungi pautan terus ke halaman status aduan.') }}</p>
                 </div>
             </section>
+
+            <section class="kad-awam status-aliran-awam d-none d-md-block">
+                <h2>{{ __('Peringkat aduan') }}</h2>
+                <ol>
+                    <li><span><i class="bi bi-inbox"></i></span><div><strong>{{ __('Baru') }}</strong><small>{{ __('Aduan diterima oleh sistem') }}</small></div></li>
+                    <li><span><i class="bi bi-check2-circle"></i></span><div><strong>{{ __('Diterima') }}</strong><small>{{ __('Aduan disahkan oleh pegawai') }}</small></div></li>
+                    <li><span><i class="bi bi-tools"></i></span><div><strong>{{ __('Dalam Penyelenggaraan') }}</strong><small>{{ __('Kerja pembaikan sedang dijalankan') }}</small></div></li>
+                    <li><span><i class="bi bi-patch-check"></i></span><div><strong>{{ __('Selesai') }}</strong><small>{{ __('Kerja pembaikan telah siap') }}</small></div></li>
+                </ol>
+            </section>
+            </div>
+            </div>
         </div>
     </div>
+
+    @include('portal._kaki')
     @if ($errors->has('rujukan') && old('rujukan'))
         <script>
             // Aduan tidak dijumpai: popup kecil gaya aplikasi

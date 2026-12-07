@@ -12,11 +12,12 @@
     <span class="portal-bar-tajuk">{{ $tajukBar ?? 'Aset Untuk Disewa' }}</span>
     @isset($butangKongsi)
         <button type="button" class="portal-bar-ikon" data-kongsi aria-label="Kongsi"><i class="bi bi-share"></i></button>
+    @else
+        <a href="{{ route('utama') }}" class="portal-bar-rumah" title="Laman Utama" aria-label="Laman Utama"><i class="bi bi-house-door"></i></a>
     @endisset
     <nav class="portal-nav">
-        <a href="{{ route('portal.sewa') }}" class="{{ request()->routeIs('portal.sewa') && request('paparan') !== 'peta' ? 'aktif' : '' }}"><i class="bi bi-grid"></i><span>Senarai Aset</span></a>
-        <a href="{{ route('portal.sewa', ['paparan' => 'peta']) }}" class="{{ request('paparan') === 'peta' ? 'aktif' : '' }}"><i class="bi bi-map"></i><span>Peta</span></a>
-        <a href="{{ route('aduan.status') }}"><i class="bi bi-search"></i><span>Status Aduan</span></a>
+        <a href="{{ route('portal.sewa') }}" class="{{ request()->routeIs('portal.sewa*') ? 'aktif' : '' }}"><i class="bi bi-buildings"></i><span>Aset Disewa</span></a>
+        <a href="{{ route('aduan.status') }}" class="{{ request()->routeIs('aduan.status*') ? 'aktif' : '' }}"><i class="bi bi-clipboard-check"></i><span>Semak Status Aduan</span></a>
     </nav>
 </header>
 

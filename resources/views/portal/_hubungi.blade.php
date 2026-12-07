@@ -1,17 +1,17 @@
 {{-- Desktop: kad hubungan --}}
-<section class="kad-awam portal-hubungi d-none d-md-block">
-    <div class="d-flex align-items-center gap-3 mb-3">
-        <span class="ikon-borang-awam"><i class="bi bi-telephone"></i></span>
+<section class="kad-awam portal-hubungi d-none d-md-flex">
+    <div class="portal-hubungi-teks">
+        <span class="ikon-borang-awam"><i class="bi bi-headset"></i></span>
         <div>
-            <h2 class="h6 fw-bold mb-0">Berminat untuk menyewa?</h2>
-            <small class="text-muted">Hubungi {{ $hubungan['nama'] }} melalui telefon atau emel untuk urusan sewaan.</small>
+            <h2>Berminat untuk menyewa?</h2>
+            <p>Hubungi {{ $hubungan['nama'] }} untuk urusan sewaan.</p>
         </div>
     </div>
-    <div class="d-flex flex-wrap gap-2">
+    <div class="portal-hubungi-butang">
         @foreach ($hubungan['telefon'] as $talian)
-            <a href="tel:{{ $talian['tel'] }}" class="btn btn-tema flex-fill" title="{{ $talian['label'] }}"><i class="bi bi-telephone-fill me-1"></i> {{ $talian['nombor'] }}</a>
+            <a href="tel:{{ $talian['tel'] }}" class="btn btn-tema" title="{{ $talian['label'] }}"><i class="bi bi-telephone-fill me-2"></i>{{ $talian['nombor'] }}</a>
         @endforeach
-        <a href="mailto:{{ $hubungan['emel'] }}" class="btn btn-outline-tema w-100"><i class="bi bi-envelope me-1"></i> {{ $hubungan['emel'] }}</a>
+        <a href="mailto:{{ $hubungan['emel'] }}" class="btn btn-outline-tema" title="{{ $hubungan['emel'] }}"><i class="bi bi-envelope me-2"></i>Emel</a>
     </div>
 </section>
 

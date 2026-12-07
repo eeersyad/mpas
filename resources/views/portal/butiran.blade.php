@@ -112,6 +112,8 @@
             @endif
         </div>
     @endif
+
+    @include('portal._kaki')
 @endsection
 
 @push('skrip')
