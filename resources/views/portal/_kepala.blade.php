@@ -8,7 +8,7 @@
     @else
         <button type="button" class="portal-bar-kembali portal-bar-menu" data-bs-toggle="offcanvas" data-bs-target="#laciPortal" aria-controls="laciPortal" aria-label="Buka menu"><i class="bi bi-list"></i></button>
     @endisset
-    <a href="{{ route('portal.sewa') }}" class="portal-jenama"><img src="{{ asset('images/logo-mpas-2.png') }}" alt="MPAS"></a>
+    <a href="{{ route('utama') }}" class="portal-jenama" title="Laman Utama"><img src="{{ asset('images/logo-mpas-2.png') }}" alt="MPAS - Laman Utama"></a>
     <span class="portal-bar-tajuk">{{ $tajukBar ?? 'Aset Untuk Disewa' }}</span>
     @isset($butangKongsi)
         <button type="button" class="portal-bar-ikon" data-kongsi aria-label="Kongsi"><i class="bi bi-share"></i></button>
