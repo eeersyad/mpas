@@ -14,6 +14,10 @@ use Illuminate\Support\ServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -74,6 +78,19 @@ class AppServiceProvider extends ServiceProvider
                 'user' => auth()->user(),
                 'menu' => MenuSidebar::senarai(),
             ]);
+        });
+
+        // Had cubaan log masuk.
+        // 1) 10 seminit bagi setiap gabungan nama pengguna + IP (halang teka kata laluan).
+        // 2) 100 seminit bagi setiap IP (halang serangan besar-besaran),
+        //    cukup longgar untuk ramai pengguna berkongsi satu Wi-Fi atau IP awam.
+        RateLimiter::for('login', function (Request $request) {
+            $pengguna = Str::lower((string) $request->input('usr_name'));
+
+            return [
+                Limit::perMinute(10)->by('login-pengguna:' . $pengguna . '|' . $request->ip()),
+                Limit::perMinute(100)->by('login-ip:' . $request->ip()),
+            ];
         });
     }
 }

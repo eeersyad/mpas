@@ -35,7 +35,7 @@ Route::get('/', function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'login'])->name('login');
     Route::post('/login', [LoginController::class, 'authenticate'])
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:login')
         ->name('authenticate');
 
     
@@ -73,7 +73,7 @@ Route::middleware('throttle:60,1')->prefix('awam')->name('portal.')->group(funct
 });
 
 // Semak status aduan (awam, tanpa log masuk)
-Route::middleware(['throttle:20,1', 'bahasa'])->group(function () {
+Route::middleware(['throttle:60,1', 'bahasa'])->group(function () {
     Route::get('/status-aduan', [StatusAduanController::class, 'borang'])
         ->name('aduan.status');
 
